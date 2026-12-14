@@ -24,7 +24,7 @@ export CCVPE_EQ_RESULTS=/path/to/results
 scripts/reproduce.sh
 ```
 
-This downloads all 9 released models (the released model, the variants and the ablations), evaluates them on the test split, benchmarks speed, and writes the tables to `$CCVPE_EQ_RESULTS/tables.md`.
+This downloads all 9 released models (the released model, the variants and the ablations), evaluates them on the test split with north-up and with rotated tiles, benchmarks speed, and writes the tables to `$CCVPE_EQ_RESULTS/tables.md`.
 
 ## Method
 
@@ -34,11 +34,11 @@ CCVPE-Eq is a modified version of [CCVPE](https://github.com/tudelft-iv/CCVPE) (
 - The panorama is resized to 1,280 columns instead of 640, which gives 40 heading bins of 9° instead of 20 of 18°.
 - The heading is read from the matching scores at the predicted position. CCVPE's orientation decoder is used only as a training loss.
 
-Models are trained and tested on simulated data from the ESA [Lunar X-view](https://kelvins.esa.int/lunar-x-view/data/) dataset. The orbital tile covers 1.28 × 1.28 km, and the rover is assumed to lie within ±320 m of its center. No heading prior is given. Tiles are rotated by a random angle during training, so the heading is measured counter-clockwise from the top of the tile rather than from north.
+Models are trained and tested on simulated data from the ESA [Lunar X-view](https://kelvins.esa.int/lunar-x-view/data/) dataset. The orbital tile covers 1.28 × 1.28 km, and the rover is assumed to lie within ±320 m of its center in each axis. No heading prior is given. Tiles are rotated by a random angle during training, so the heading is measured counter-clockwise from the top of the tile rather than from north.
 
 ## Results
 
-Test split, 2,315 panoramas. Each panorama is rolled by a random angle, so its heading is unknown, and the tiles are north-up as in the dataset. Errors are medians.
+Test split, 2,315 panoramas. Each panorama is rolled by a random angle, so its heading is unknown, and the tiles are north-up as in the dataset. Errors are medians, computed in PyTorch with bfloat16 autocast.
 
 | Model | Position | < 10 m | < 25 m | < 100 m | Heading | GMACs | GPU | CPU |
 |---|---|---|---|---|---|---|---|---|
