@@ -87,7 +87,7 @@ class CCVPEEq(CVM_VIGOR):
 
     def __init__(self, nbin, grd_rows, circular_padding=True, dec_width=1.0, equivariant=True):
         super().__init__(None, circular_padding)  # CVM_VIGOR stores device but never uses it
-        self.nbin, self.nrot = nbin, 4 if equivariant else 1  # plain: map encoded once, north-up
+        self.nbin, self.nrot = nbin, 4 if equivariant else 1  # plain: map encoded once
         G, R = GConv if equivariant else PConv, self.nrot
         for lvl, c in enumerate((64, 32, 16, 8, 4, 2), 1):  # descriptor length c * 20 * (W/32) / nbin = 4 * m[lvl]
             setattr(

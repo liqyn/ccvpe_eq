@@ -34,4 +34,4 @@ _load(
 _m = _load("ccvpe_models", _DIR / "models.py")
 for _k in _added:
     del sys.modules[_k]
-CVM_VIGOR, permute_channels = _m.CVM_VIGOR, _m.permute_channels
+CVM_VIGOR, EfficientNet, permute_channels = _m.CVM_VIGOR, _m.EfficientNet, _m.permute_channels

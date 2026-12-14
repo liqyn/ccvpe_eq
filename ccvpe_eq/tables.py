@@ -18,7 +18,7 @@ VARIANTS = [
 ABLATIONS = [
     ("Plain convolutions, 60 epochs", "plain_conv_60_epochs"),
     ("Plain convolutions, 100 epochs", "plain_conv_100_epochs"),
-    ("No augmentation besides rotation", "no_aug"),
+    ("No photometric, resolution or panorama augmentation", "no_aug"),
 ]
 
 

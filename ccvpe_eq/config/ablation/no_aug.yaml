@@ -1,4 +1,4 @@
-# Ablation: no augmentation besides rotation; stage 2.
+# Ablation: no photometric, resolution or panorama augmentation (rotation and mirroring kept); stage 2.
 train:
   out_dir: ${CCVPE_EQ_RESULTS}/no_aug
   init: ${CCVPE_EQ_RESULTS}/no_aug_stage1/best.pt

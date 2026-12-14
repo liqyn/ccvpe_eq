@@ -22,7 +22,7 @@ def main():
     for path in ec.runs:
         rc = RunConfig.load(cfg_path.parent / path)
         run = Path(rc.train.out_dir)
-        net, grd_hw = from_config(rc.model)
+        net, grd_hw = from_config(rc.model, imagenet=False)
         net = net.cuda()
         load_weights(net, run / ec.weights)
         net.eval()

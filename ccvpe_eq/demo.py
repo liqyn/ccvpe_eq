@@ -66,7 +66,7 @@ def gpu_ms(f, n=50):
 
 
 def arrow(ax, r, c, heading, length, color):
-    """Heading in degrees counter-clockwise from north (up)."""
+    """Heading in degrees counter-clockwise from the top of the tile."""
     t = np.deg2rad(heading)
     end = (c - length * np.sin(t), r - length * np.cos(t))
     ax.annotate("", end, (c, r), arrowprops={"arrowstyle": "->", "color": color, "lw": 2})
@@ -116,7 +116,7 @@ def main():
 
     cfg = next((REPO / "ccvpe_eq/config").rglob(f"{a.model}.yaml"))
     mc = from_dict(ModelConfig, yaml.safe_load(cfg.read_text()).get("model"))
-    net, hw = from_config(mc)
+    net, hw = from_config(mc, imagenet=False)
     load_weights(net, fetch(f"{a.model}.pt", released_sha256(f"{a.model}.pt"), a.cache))
     net = net.cuda().eval()
     net.freeze_kernels()

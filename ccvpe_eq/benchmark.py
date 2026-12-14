@@ -76,7 +76,7 @@ def accuracy(model, ds, rc):
 def bench(cfg):
     rc = RunConfig.load(cfg)
     out = Path(rc.train.out_dir)
-    net, hw = from_config(rc.model)
+    net, hw = from_config(rc.model, imagenet=False)
     load_weights(net, out / "best.pt")
     net = net.cuda()
     onnx_p, eng_p = out / "localize.onnx", out / "localize_fp16.engine"

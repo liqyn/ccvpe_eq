@@ -108,7 +108,7 @@ def main():
     p.add_argument("config", type=Path)
     rc = RunConfig.load(p.parse_args().config)
     out = Path(rc.train.out_dir)
-    net, grd_hw = from_config(rc.model)
+    net, grd_hw = from_config(rc.model, imagenet=False)
     load_weights(net, out / "best.pt")
     build(net.cuda(), grd_hw, out / "localize.onnx", out / "localize_fp16.engine")
     print(out / "localize_fp16.engine", flush=True)

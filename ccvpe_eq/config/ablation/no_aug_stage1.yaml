@@ -1,4 +1,4 @@
-# Ablation: map rotation only, no photometric, resolution or panorama augmentation; stage 1.
+# Ablation: map rotation and mirroring only, no photometric, resolution or panorama augmentation; stage 1.
 train:
   out_dir: ${CCVPE_EQ_RESULTS}/no_aug_stage1
   epochs: 40

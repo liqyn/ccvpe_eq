@@ -124,10 +124,10 @@ class XViewDataset(Dataset):
         gr, gc = SAT_PX / 2 - dx * s + dy * c, SAT_PX / 2 + dx * c + dy * s
         gt = np.exp(-((self.yy - gr) ** 2 + (self.xx - gc) ** 2) / (2 * self.sigma**2)).astype(np.float32)
         grd, rot = self.tensor(g), 0.0
-        if self.rand_heading:  # CCVPE convention: roll by rot*W, angle = rot*360 (0 = north, counter-clockwise)
+        if self.rand_heading:  # CCVPE convention: roll by rot*W, angle = rot*360 (0 = tile up, counter-clockwise)
             rot = self.rots[i] if self.rots is not None else np.random.uniform(0, 1)
             grd = torch.roll(grd, int(round(rot * grd.shape[2])), dims=2)
-        ang = (rot * 360 + th) % 360  # rotating the map shifts the heading label only
+        ang = (rot * 360 + th) % 360  # rotating the map moves the position and heading labels; the pano is unchanged
         if self.aug and np.random.rand() < self.r.mirror_p:  # mirroring flips map, pano and heading
             sat, gt, gc, ang, grd = (
                 np.ascontiguousarray(np.asarray(sat)[:, ::-1]),
