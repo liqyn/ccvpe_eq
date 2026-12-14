@@ -1,0 +1,13 @@
+# Ablation: plain convolutions, map encoded once; stage 1 (40 epochs).
+model:
+  equivariant: false
+train:
+  out_dir: ${CCVPE_EQ_RESULTS}/plain_conv_stage1
+  epochs: 40
+  batch_size: 4
+  workers: 6
+  aug:
+    rotate: true
+    photo: true
+    res: true
+    pano: true

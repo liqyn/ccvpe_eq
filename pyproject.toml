@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ccvpe_eq"
+version = "1.0.0"
+description = "Rotation-equivariant CCVPE for lunar rover pose estimation from orbital imagery"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = ["torch", "torchvision", "numpy", "pillow", "scipy", "pyyaml", "matplotlib"]
+
+[project.optional-dependencies]
+bench = ["tensorrt-cu12==10.7.0", "tensorrt-cu12-bindings==10.7.0", "tensorrt-cu12-libs==10.7.0", "onnx==1.17.0", "onnxruntime==1.20.1"]
+
+[tool.setuptools.packages.find]
+include = ["ccvpe_eq*"]
+
+[tool.setuptools.package-data]
+ccvpe_eq = ["config/*.yaml", "config/*/*.yaml"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["third_party"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP"]

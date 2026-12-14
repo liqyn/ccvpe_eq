@@ -1,0 +1,15 @@
+# Position decoder width 0.25; 20 epochs from full_320_rows, changed layers re-initialised.
+model:
+  dec_width: 0.25
+train:
+  out_dir: ${CCVPE_EQ_RESULTS}/quarter_decoder_320_rows
+  init: ${CCVPE_EQ_RESULTS}/full_320_rows/best.pt
+  init_drop: ["up.", "cv."]
+  epochs: 20
+  batch_size: 4
+  workers: 6
+  aug:
+    rotate: true
+    photo: true
+    res: true
+    pano: true

@@ -1,0 +1,16 @@
+# Test-set evaluation of every released model; writes <out_dir>/eval_test/.
+runs:
+  - full_320_rows.yaml
+  - variants/full_256_rows.yaml
+  - variants/full_160_rows.yaml
+  - variants/full_320_rows_extra_epochs.yaml
+  - variants/half_decoder_320_rows.yaml
+  - variants/quarter_decoder_320_rows.yaml
+  - ablation/plain_conv_60_epochs.yaml
+  - ablation/plain_conv_100_epochs.yaml
+  - ablation/no_aug.yaml
+weights: best.pt
+batch_size: 4
+workers: 6
+scenarios:
+  test: {}

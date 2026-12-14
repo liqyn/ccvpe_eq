@@ -1,0 +1,14 @@
+# Ablation: plain convolutions; stage 2 (20 epochs, 100 in total).
+model:
+  equivariant: false
+train:
+  out_dir: ${CCVPE_EQ_RESULTS}/plain_conv_100_epochs
+  init: ${CCVPE_EQ_RESULTS}/plain_conv_long_stage1/best.pt
+  epochs: 20
+  batch_size: 4
+  workers: 6
+  aug:
+    rotate: true
+    photo: true
+    res: true
+    pano: true

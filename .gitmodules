@@ -1,0 +1,4 @@
+[submodule "third_party/CCVPE"]
+	path = third_party/CCVPE
+	url = https://github.com/tudelft-iv/CCVPE.git
+	ignore = untracked

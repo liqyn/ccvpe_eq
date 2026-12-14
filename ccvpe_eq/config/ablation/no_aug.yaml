@@ -1,0 +1,12 @@
+# Ablation: no augmentation besides rotation; stage 2.
+train:
+  out_dir: ${CCVPE_EQ_RESULTS}/no_aug
+  init: ${CCVPE_EQ_RESULTS}/no_aug_stage1/best.pt
+  epochs: 20
+  batch_size: 4
+  workers: 6
+  aug:
+    rotate: true
+    photo: false
+    res: false
+    pano: false
